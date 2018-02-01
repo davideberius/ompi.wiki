@@ -7,7 +7,7 @@ By default, Open MPI does not build with SPCs enabled, so all of the instrumenta
 ## Using SPCs Through MPI_T
 All of the SPC counters are registered with MPI_T as pvars, which means that they can be easily accessed by tools.  It is worth noting that if any of the SPCs fail to register with MPI_T, all counters are turned off with respect to MPI_T.  This is a design decision to create a fast translation between MPI_T indices and SPC indices.
 
-The following is a simple example C program that will show how these counters could be used through MPI_T in practice.  Essentially, this example sends some number of messages of some size both specified by the user from process rank 0 to rank 1.  Rank 0 uses an MPI_T pvar to determine the number of times MPI_Send was called and rank 1 registers an MPI_T pvar to determine the number of times MPI_Recv was called.  
+The following is a simple example C program that will show how these counters could be used through MPI_T in practice.  Essentially, this example sends some number of messages of some size both specified by the user from process rank 0 to rank 1.  Rank 0 uses an MPI_T pvar to determine the number of times MPI_Send was called and rank 1 registers an MPI_T pvar to determine the number of times MPI_Recv was called.  This example can also be found in the examples directory of the Open MPI repository.
 
 ```c
 /*                                                                                                                                                                                  
