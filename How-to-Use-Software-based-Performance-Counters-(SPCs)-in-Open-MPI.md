@@ -1,4 +1,4 @@
-## What Are Software-Based Performance Counters?
+## What Are Software-based Performance Counters?
 Software-based Performance Counters (SPCs) are modelled after [PAPI's](http://icl.utk.edu/papi/) hardware performance counters, but are designed to keep track of information that originates from software rather than hardware.  The basic idea is to add instrumentation to a software package to keep track of performance metrics of interest and expose them in a portable way.  Using SPCs within Open MPI can expose information about the internal operation of Open MPI that would otherwise not be available to users and tool developers.  These counters have been integrated with the MPI Tools Information interface (MPI_T) as performance variables, or pvars, to make this information more readily available to tool developers and users.
 
 ## Building OMPI With SPC Support
