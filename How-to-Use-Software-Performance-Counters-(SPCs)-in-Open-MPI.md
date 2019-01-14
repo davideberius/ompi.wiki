@@ -3,8 +3,10 @@ Software Performance Counters (SPCs) are modelled after [PAPI's](http://icl.utk.
 
 ## Building OMPI With SPC Support
 By default, Open MPI does not build with SPCs enabled, so all of the instrumentation becomes no-ops.  Building Open MPI with SPCs is as simple as adding `--enable-spc` to your configure line.  Once SPCs have been built in, there are two MCA parameters that are used to manage SPCs at runtime.  The first is called `mpi_spc_attach` and is used to turn specific counters on.  If this MCA parameter is not set, all of the counters will be turned off by default.  To enable all of the counters, simply set this MCA parameter to 'all'.  To turn on only specific counters, simply set it to a comma separated list of counter names.  The other MCA parameter is called `mpi_spc_dump_enabled` and is used to turn on a feature that dumps all of the counter values for each process during MPI_Finalize.  This parameter is a boolean value that turns on the counter dumping feature when true and disables it when false.  This parameter is set to false by default.  Setting these MCA parameters can be done via the command line like so: `mpirun -np X --mca mpi_spc_attach OMPI_SPC_SEND,OMPI_SPC_RECV --mca mpi_spc_dump_enabled true ./your_app` or in an mca-params.conf file like so: 
+
 `mpi_spc_attach = OMPI_SEND,OMPI_RECV`
 `mpi_spc_dump_enabled = true`
+
 ## Using SPCs Through MPI_T
 All of the SPC counters are registered with MPI_T as pvars, which means that they can be easily accessed by tools.  It is worth noting that if any of the SPCs fail to register with MPI_T, all counters are turned off with respect to MPI_T.  This is a design decision to create a fast translation between MPI_T indices and SPC indices.
 
