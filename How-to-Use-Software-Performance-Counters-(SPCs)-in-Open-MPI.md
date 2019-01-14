@@ -168,8 +168,8 @@ int main(int argc, char **argv)
 
 ### List of Counters
 
-|Name|Description|
-| -- | -- |
+|Name |Description|
+| --- | --------- |
 |OMPI_SPC_SEND|The number of times MPI_Send was called.|
 |OMPI_SPC_BSEND|The number of times MPI_Bsend was called.|
 |OMPI_SPC_RSEND|The number of times MPI_Rsend was called.|
