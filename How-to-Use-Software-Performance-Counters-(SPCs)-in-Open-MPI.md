@@ -73,8 +73,8 @@ int main(int argc, char **argv)
 
     /* Counter names to be read by ranks 0 and 1 */
     char counter_names[2][40];
-    sprintf(counter_names[0], "runtime_spc_OMPI_BYTES_SENT_USER");
-    sprintf(counter_names[1], "runtime_spc_OMPI_BYTES_RECEIVED_USER");
+    sprintf(counter_names[0], "runtime_spc_OMPI_SPC_BYTES_SENT_USER");
+    sprintf(counter_names[1], "runtime_spc_OMPI_SPC_BYTES_RECEIVED_USER");
 
     MPI_Init(NULL, NULL);
     MPI_T_init_thread(MPI_THREAD_SINGLE, &provided);
