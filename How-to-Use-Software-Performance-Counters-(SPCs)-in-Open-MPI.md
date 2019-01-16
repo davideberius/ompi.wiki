@@ -168,6 +168,24 @@ int main(int argc, char **argv)
 
 ### Using SPCs Through the mmap Interface
 
+There is another interface other than MPI_T for accessing SPCs.  This method uses mmap to create a memory region in which you can directly access SPCs after using mmap on a certain file.  If 
+
+```xml
+<?xml version="1.0"?>
+<SPC>
+        <filename>/dev/shm/spc_data.c00.-36831231.0</filename>
+        <file_size>5024</file_size>
+        <num_counters>157</num_counters>
+        <freq_mhz>2127</freq_mhz>
+        <counter>
+                <name>OMPI_SPC_SEND</name>
+                <value_offset>0</value_offset>
+                <rules_offset>-1</rules_offset>
+                <bin_offset>-1</bin_offset>
+        </counter>
+</SPC>
+```
+
 ```c
 /*                                                                                                                                                                                  
  * Copyright (c) 2019 The University of Tennessee and The University                                                                                                                
