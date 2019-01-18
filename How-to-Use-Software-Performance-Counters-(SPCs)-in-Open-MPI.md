@@ -168,9 +168,9 @@ int main(int argc, char **argv)
 
 ### Using SPCs Through the mmap Interface
 
-There is another interface other than MPI_T for accessing SPCs.  This method uses mmap to create a memory region in which you can directly access SPCs after using mmap on a certain file.  All the information necessary to attach to the correct file is dumped in an XML file for each rank in the directory your executable is in with the name `ompi_spc_[rank].xml`.  This XML file will have the format shown in the example below with the filename and file size for performing the mmap, and the number of counters and the clock frequency in MHz for ease of parsing (the clock frequency is needed for converting timer counters to microseconds from cycles).  Each counter tag will have a name, and three offsets.  The three offsets denote how many bytes that information is offset into the counter data.  All counters have a value field, but only bin counters have an offset for the rules and bins (If the counter doesn't have bins, the value in this field will be -1).
+There is another interface other than MPI_T for accessing SPCs.  In order to use this interface, you need to set the MCA parameter `ompi_mpi_spc_mmap_enabled` to true.  This method uses mmap to create a memory region in which you can directly access SPCs after using mmap on a certain file.  All the information necessary to attach to the correct file is dumped in an XML file for each rank in the directory your executable is in with the name `ompi_spc_[rank].xml`.  This XML file will have the format shown in the example below with the filename and file size for performing the mmap, and the number of counters and the clock frequency in MHz for ease of parsing (the clock frequency is needed for converting timer counters to microseconds from cycles).  Each counter tag will have a name, and three offsets.  The three offsets denote how many bytes that information is offset into the counter data.  All counters have a value field, but only bin counters have an offset for the rules and bins (If the counter doesn't have bins, the value in this field will be -1).
 
-## XML File Example
+#### XML File Example
 ```xml
 <?xml version="1.0"?>
 <SPC>
@@ -190,7 +190,7 @@ There is another interface other than MPI_T for accessing SPCs.  This method use
         ...
 </SPC>
 ```
-## Example of Using the mmap Interface
+#### Example of Using the mmap Interface
 ```c
 /*                                                                                                                                                                                  
  * Copyright (c) 2019 The University of Tennessee and The University                                                                                                                
